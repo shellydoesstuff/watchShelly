@@ -57,3 +57,36 @@ export function mergeContent(records) {
   }
   return merged;
 }
+
+/** Stable search ordering: popularity first, then newest release date. Missing metadata sorts last. */
+export function sortSearchResults(records) {
+  const finiteNumber = (value) => {
+    if (value == null || value === '') return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  };
+  const releaseTime = (item) => {
+    const releaseDate = text(item.releaseDate);
+    if (releaseDate) {
+      const timestamp = Date.parse(releaseDate);
+      if (Number.isFinite(timestamp)) return timestamp;
+    }
+    const year = finiteNumber(item.year);
+    return year != null && year >= 1 ? Date.UTC(year, 0, 1) : null;
+  };
+
+  return records.map((item, index) => ({ item, index })).sort((left, right) => {
+    const leftPopularity = finiteNumber(left.item.popularity);
+    const rightPopularity = finiteNumber(right.item.popularity);
+    if (leftPopularity != null && rightPopularity == null) return -1;
+    if (leftPopularity == null && rightPopularity != null) return 1;
+    if (leftPopularity != null && rightPopularity != null && leftPopularity !== rightPopularity) return rightPopularity - leftPopularity;
+
+    const leftRelease = releaseTime(left.item);
+    const rightRelease = releaseTime(right.item);
+    if (leftRelease != null && rightRelease == null) return -1;
+    if (leftRelease == null && rightRelease != null) return 1;
+    if (leftRelease != null && rightRelease != null && leftRelease !== rightRelease) return rightRelease - leftRelease;
+    return left.index - right.index;
+  }).map(({ item }) => item);
+}

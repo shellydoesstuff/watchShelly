@@ -1,5 +1,6 @@
 {
-  "name": "reelguide-provider-foundation",
+  "name": "watchshelly",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {

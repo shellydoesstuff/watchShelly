@@ -2,6 +2,10 @@
 
 ReelGuide is a vanilla HTML discovery page backed by a dependency-free Node.js API. It keeps movie metadata separate from authorised playback providers. TMDB supplies movie information and artwork only; it does not provide playable video.
 
+Repository: [watchShelly](https://github.com/shellydoesstuff/watchShelly)
+
+Current version: **v0.4.0**. See [CHANGELOG.md](CHANGELOG.md) for the reconstructed development history and [PROVIDER_GUIDE.md](PROVIDER_GUIDE.md) for the provider architecture and instructions for adding a source.
+
 ## Run locally
 
 Use Node.js 20 or newer. From this folder, run:
@@ -41,4 +45,4 @@ Provider enablement and diagnostic state remain in memory for the current servic
 
 ## Tests
 
-Run `node --test` for the unit, provider, playback-resolver, TMDB mocked HTTP, and frontend-script syntax checks. The TMDB test uses a stubbed HTTP response; it does not need real credentials or make a live request.
+Run `npm test` (or `node --test`) for the unit, provider, playback-resolver, search sorting, TMDB mocked HTTP, and frontend-script syntax checks. The TMDB test uses a stubbed HTTP response; it does not need real credentials or make a live request. The player-control checks verify the four-second timer and pointer/touch event wiring; they do not replace testing in desktop and mobile browsers.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeContent, contentMatchScore, mergeContent } from '../server/core/content.mjs';
+import { normalizeContent, contentMatchScore, mergeContent, sortSearchResults } from '../server/core/content.mjs';
 import { ProviderRegistry } from '../server/core/provider-registry.mjs';
 import { resolvePlayback } from '../server/core/playback-resolver.mjs';
 import { demoCatalogue } from '../server/providers/demo-catalogue.mjs';
@@ -24,6 +24,24 @@ test('matches duplicates but keeps conflicting years and kinds separate', () => 
   assert.equal(contentMatchScore(a, { title: 'The Last Garden', year: 2024, kind: 'series' }), 0);
   const [merged] = mergeContent([normalizeContent({ id: 'a', ...a }, demoCatalogue), normalizeContent({ id: 'b', ...a }, demoArchive)]);
   assert.equal(merged.providers.length, 2);
+});
+
+test('search sorting prioritizes popularity, breaks ties by newest release, and stays stable with missing metadata', () => {
+  const titles = [
+    { title: 'Popular Older', popularity: 95, releaseDate: '2022-04-01' },
+    { title: 'Popular Newer', popularity: 95, releaseDate: '2025-08-10' },
+    { title: 'More Popular Older', popularity: 96, releaseDate: '2018-01-01' },
+    { title: 'Less Popular Newer', popularity: 87, releaseDate: '2026-01-01' },
+    { title: 'No Date A', popularity: 70 },
+    { title: 'No Date B', popularity: 70 },
+    { title: 'Missing Popularity Newer', popularity: null, year: 2025 },
+    { title: 'Missing Popularity Older', popularity: undefined, releaseDate: '2021-02-03' },
+    { title: 'Invalid Popularity', popularity: 'not-a-number', releaseDate: 'not-a-date' }
+  ];
+  assert.deepEqual(sortSearchResults(titles).map((item) => item.title), [
+    'More Popular Older', 'Popular Newer', 'Popular Older', 'Less Popular Newer',
+    'No Date A', 'No Date B', 'Missing Popularity Newer', 'Missing Popularity Older', 'Invalid Popularity'
+  ]);
 });
 
 test('registry validates adapters and supports enable, test, and remove', async () => {
@@ -72,6 +90,14 @@ test('existing player page JavaScript parses as valid browser script', async () 
   assert.match(html, /document\.querySelector\('#forward10'\)\.addEventListener\('click',[\s\S]*?seekBy\(10\)/);
   assert.match(html, /playerLayout\.requestFullscreen/);
   assert.match(html, /document\.addEventListener\('fullscreenchange',syncFullscreen\)/);
+  assert.match(html, /setTimeout\(\(\)=>stage\.classList\.add\('controls-hidden'\),4000\)/);
+  assert.match(html, /stage\.addEventListener\('pointermove',showControls\)/);
+  assert.match(html, /stage\.addEventListener\('pointerdown',showControls\)/);
+  assert.match(html, /stage\.addEventListener\('touchstart',showControls/);
+  assert.doesNotMatch(html, /stage\.addEventListener\('pointerleave'/);
+  assert.match(html, /playButton\.textContent='Not Available'/);
+  assert.match(html, /checkFailed\?'Couldn’t check availability\.'\:'Not Available'/);
+  assert.match(html, /playbackChoices\[0\]/);
   assert.match(html, /const active=i===current/);
   assert.match(html, /d\.classList\.toggle\('active',active\)/);
   const seekFunction = scripts[0][1].match(/function seekTarget\(current,duration,offset\)\{[^}]+\}/)?.[0];

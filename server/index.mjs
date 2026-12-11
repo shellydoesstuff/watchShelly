@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { ProviderRegistry } from './core/provider-registry.mjs';
-import { mergeContent, normalizeContent } from './core/content.mjs';
+import { mergeContent, normalizeContent, sortSearchResults } from './core/content.mjs';
 import { loadLocalEnv } from './core/env.mjs';
 import { resolvePlayback } from './core/playback-resolver.mjs';
 import { demoCatalogue } from './providers/demo-catalogue.mjs';
@@ -44,14 +44,14 @@ async function catalog(query = '', { collection = 'popular', page = 1, genreId =
   if (source === 'tmdb') {
     if (query) {
       const rows = await tmdbProvider.search(query, page);
-      value = { items: mergeContent(rows.map((row) => normalizeContent(row, tmdbProvider))), source, page: Number(page) || 1 };
+      value = { items: sortSearchResults(mergeContent(rows.map((row) => normalizeContent(row, tmdbProvider)))), source, page: Number(page) || 1 };
     } else {
       const result = await tmdbProvider.getMovies({ collection, page, genreId });
       value = { ...result, items: mergeContent(result.items.map((row) => normalizeContent(row, tmdbProvider))), source };
     }
   } else {
     const rows = await registry.search(query);
-    value = { items: mergeContent(rows), source, message: 'Showing fictional demo catalogue records. Configure TMDB to load real movie metadata.' };
+    value = { items: query ? sortSearchResults(mergeContent(rows)) : mergeContent(rows), source, message: 'Showing fictional demo catalogue records. Configure TMDB to load real movie metadata.' };
   }
   cache.set(key, { value, until: Date.now() + 30_000 });
   return value;
