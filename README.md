@@ -1,6 +1,6 @@
-# ReelGuide
+# watchShelly
 
-ReelGuide is a vanilla HTML discovery page backed by a dependency-free Node.js API. It keeps movie metadata separate from authorised playback providers. TMDB supplies movie information and artwork only; it does not provide playable video.
+watchShelly is a vanilla HTML discovery page backed by a dependency-free Node.js API. It keeps movie metadata separate from authorised playback providers. TMDB supplies movie information and artwork only; it does not provide playable video.
 
 Repository: [watchShelly](https://github.com/shellydoesstuff/watchShelly)
 
@@ -18,7 +18,7 @@ Then open <http://127.0.0.1:4173>. If PowerShell says `node` is not recognized, 
 
 ## Catalogue behavior
 
-- With valid TMDB credentials, ReelGuide uses TMDB for trending and popular featured movies, popular/top-rated/upcoming movie shelves, search, movie genres, movie details, credits, recommendations, posters and backdrops.
+- With valid TMDB credentials, watchShelly uses TMDB for trending and popular featured movies, popular/top-rated/upcoming movie shelves, search, movie genres, movie details, credits, recommendations, posters and backdrops.
 - Without credentials, the page uses 80 clearly labeled fictional sample titles so the UI remains testable. If the service is unavailable, it uses local fictional samples and labels them as offline samples.
 - Movie data and image paths are normalized by `server/core/content.mjs`. The TMDB adapter is in `server/providers/tmdb.mjs`; credentials, HTTP calls, caching, and image URL construction stay on the server.
 - TMDB results keep playback availability `unknown`. The existing resolver and demo video-source adapters remain separate; no Internet Archive, Wikimedia Commons, or other open-media provider was added in this stage.

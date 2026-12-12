@@ -1,6 +1,6 @@
 const text = (value) => typeof value === 'string' ? value.trim() : '';
 
-/** Normalize metadata to ReelGuide's provider-neutral content schema. */
+/** Normalize metadata to watchShelly's provider-neutral content schema. */
 export function normalizeContent(raw, provider) {
   if (!raw || !text(raw.title)) throw new TypeError('A content record needs a title.');
   const year = raw.year == null || raw.year === '' ? NaN : Number(raw.year);

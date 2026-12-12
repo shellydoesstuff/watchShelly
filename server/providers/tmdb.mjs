@@ -10,7 +10,7 @@ export class TmdbProvider {
   integrationStatus = 'live';
   documentation = 'https://developer.themoviedb.org/';
   approvedDomains = ['image.tmdb.org'];
-  capabilities = { search: true, metadata: true, seasonsEpisodes: false, playbackModes: [], formats: [], drm: [], subtitles: false, multipleAudio: false, authRequired: false, entitlementRequired: false, geoRestrictions: 'not-disclosed-by-metadata-provider', sessionExpiration: null, rateLimit: 'TMDB documented limits; requests throttled and cached by ReelGuide' };
+  capabilities = { search: true, metadata: true, seasonsEpisodes: false, playbackModes: [], formats: [], drm: [], subtitles: false, multipleAudio: false, authRequired: false, entitlementRequired: false, geoRestrictions: 'not-disclosed-by-metadata-provider', sessionExpiration: null, rateLimit: 'TMDB documented limits; requests throttled and cached by watchShelly' };
   #cache = new Map();
   #queue = Promise.resolve();
   #lastRequestAt = 0;

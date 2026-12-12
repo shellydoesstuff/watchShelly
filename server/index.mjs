@@ -61,10 +61,10 @@ async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   try {
     if (req.method === 'GET' && url.pathname === '/') {
-      const html = await readFile(path.join(root, 'outputs', 'reelguide.html'));
+      const html = await readFile(path.join(root, 'outputs', 'watchShelly.html'));
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(html), 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' }); return res.end(html);
     }
-    if (req.method === 'GET' && url.pathname === '/api/health') return json(res, 200, { ok: true, service: 'reelguide-api', providers: registry.list().length, time: new Date().toISOString() });
+    if (req.method === 'GET' && url.pathname === '/api/health') return json(res, 200, { ok: true, service: 'watchshelly-api', providers: registry.list().length, time: new Date().toISOString() });
     if (req.method === 'GET' && url.pathname === '/api/metadata/status') {
       const configured = tmdbProvider.isConfigured(), enabled = Boolean(registry.get('tmdb')?.enabled), source = configured && enabled ? 'tmdb' : 'demo';
       return json(res, 200, { source, configured, enabled, authMode: tmdbProvider.authMode(), message: source === 'tmdb' ? 'Live TMDB metadata is enabled.' : configured ? 'TMDB is disabled; the app is using labeled demo records.' : 'TMDB credentials are missing; the app is using labeled demo records.' });
@@ -129,9 +129,9 @@ async function handler(req, res) {
     return json(res, 404, { error: { code: 'not-found', message: 'Route not found.' } });
   } catch (error) {
     const status = error.status || 500;
-    return json(res, status, { error: { code: status === 500 ? 'internal-error' : 'request-error', message: status === 500 ? 'The ReelGuide service could not complete that request.' : error.message } });
+    return json(res, status, { error: { code: status === 500 ? 'internal-error' : 'request-error', message: status === 500 ? 'The watchShelly service could not complete that request.' : error.message } });
   }
 }
 
 const port = Number(process.env.PORT || 4173);
-http.createServer(handler).listen(port, '127.0.0.1', () => console.log(`ReelGuide running at http://127.0.0.1:${port}`));
+http.createServer(handler).listen(port, '127.0.0.1', () => console.log(`watchShelly running at http://127.0.0.1:${port}`));

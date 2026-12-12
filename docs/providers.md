@@ -11,11 +11,11 @@ Adapters are independent ES modules registered in `server/index.mjs`. Required f
 
 Optional adapter fields include `description`, `logo`, `documentation`, `approvedDomains`, and `validateConfig()`. Capability metadata should report formats, DRM requirements, subtitles, multiple audio tracks, authentication, entitlements, disclosed geo limits, session expiration, and documented rate limits.
 
-Normalized content includes stable ReelGuide ID, title and alternative titles, year and release date, kind, description, genres, poster/backdrop, runtime, cast/crew, rating, collections, related titles, seasons/episodes, availability, and provider-specific IDs. TMDB-only detail fields are exposed through `providerData`. The current matcher only merges exact normalized titles (including declared alternative titles), and rejects conflicting content kinds or release years more than one year apart. Review higher-risk matches before adding fuzzy or identifier-free matching.
+Normalized content includes stable watchShelly ID, title and alternative titles, year and release date, kind, description, genres, poster/backdrop, runtime, cast/crew, rating, collections, related titles, seasons/episodes, availability, and provider-specific IDs. TMDB-only detail fields are exposed through `providerData`. The current matcher only merges exact normalized titles (including declared alternative titles), and rejects conflicting content kinds or release years more than one year apart. Review higher-risk matches before adding fuzzy or identifier-free matching.
 
 ## Playback authorization
 
-The resolver tries native, embedded, then external playback, and only accepts an option explicitly marked `authorized: true` when the mode is declared. Native options are checked against browser formats and DRM. HTTPS destinations must match `approvedDomains`; no arbitrary provider response becomes a stream URL. A provider URL is not proof of permission. Do not add an option unless the provider's official documentation and agreement allow ReelGuide to use it. Never extract from protected embeds or bypass DRM, sign-in, subscriptions, or region controls.
+The resolver tries native, embedded, then external playback, and only accepts an option explicitly marked `authorized: true` when the mode is declared. Native options are checked against browser formats and DRM. HTTPS destinations must match `approvedDomains`; no arbitrary provider response becomes a stream URL. A provider URL is not proof of permission. Do not add an option unless the provider's official documentation and agreement allow watchShelly to use it. Never extract from protected embeds or bypass DRM, sign-in, subscriptions, or region controls.
 
 ## Credentials and operations
 

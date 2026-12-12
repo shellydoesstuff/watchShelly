@@ -1,6 +1,11 @@
-# ReelGuide Changelog
+# watchShelly Changelog
 
 This file explains the product's major iterations in plain language. Versions before v0.4.0 are reconstructed from the project files and the development conversation; they were not tagged releases. The original project had no Git repository or saved release dates. Historical dates and test records are marked as unknown where they cannot be verified.
+
+## Unreleased
+
+- Renamed the app and package to `watchShelly`, renamed the browser entry file to `outputs/watchShelly.html`, and updated API labels, demo provider names, and documentation.
+- Continue Watching moves saved progress to the new storage key on first load so existing progress is preserved.
 
 ## v0.4.0 — Stabilisation and documentation
 
@@ -14,11 +19,11 @@ This file explains the product's major iterations in plain language. Versions be
 - Search results sort by popularity, highest first, then release date, newest first. Missing popularity or date metadata sorts safely after known values and ties remain stable.
 - A title's Watch button remains disabled until a usable source resolves. A completed check with no usable source displays **Not Available**; a failed check displays **Couldn't check availability**. TMDB remains a metadata source only.
 - Added a practical provider architecture and setup guide, this changelog, a current package version, and broader ignore rules for secrets and generated files.
-- Initial local Git baseline: `21c326c` (`chore: establish ReelGuide project baseline`). Stabilisation changes are committed separately.
+- Initial local Git baseline: `21c326c`. Stabilisation changes are committed separately.
 
 ### Important files
 
-- Updated `outputs/reelguide.html`, `server/core/content.mjs`, `server/index.mjs`, `test/provider-system.test.mjs`, `.gitignore`, `README.md`, and `package.json`.
+- Updated `outputs/watchShelly.html`, `server/core/content.mjs`, `server/index.mjs`, `test/provider-system.test.mjs`, `.gitignore`, `README.md`, and `package.json`.
 - Added `PROVIDER_GUIDE.md` and `CHANGELOG.md`.
 
 ### Tests performed
@@ -50,7 +55,7 @@ This file explains the product's major iterations in plain language. Versions be
 
 ### Important files
 
-- Added/expanded `server/index.mjs`, `server/core/`, `server/providers/`, and `test/provider-system.test.mjs`; the browser page remained `outputs/reelguide.html`.
+- Added/expanded `server/index.mjs`, `server/core/`, `server/providers/`, and `test/provider-system.test.mjs`; the browser page remained `outputs/watchShelly.html`.
 
 ### Tests performed
 
@@ -76,7 +81,7 @@ This file explains the product's major iterations in plain language. Versions be
 
 ### Important files
 
-- The user interface and player are together in `outputs/reelguide.html`.
+- The user interface and player are together in `outputs/watchShelly.html`.
 
 ### Tests performed
 
@@ -91,16 +96,16 @@ This file explains the product's major iterations in plain language. Versions be
 
 **Date:** Not recorded; earliest milestone reconstructed from the conversation.
 
-**Summary:** Started ReelGuide as a visual way to search and browse movie and series titles.
+**Summary:** Started watchShelly as a visual way to search and browse movie and series titles.
 
 ### Implemented
 
-- Established the ReelGuide name and dark catalogue layout, with featured cards, genre browsing, search, and title selection.
+- Established the watchShelly name and dark catalogue layout, with featured cards, genre browsing, search, and title selection.
 - Shaped the interface around discovery first, with detail pages and recommendation sections.
 
 ### Important files
 
-- Current prototype page: `outputs/reelguide.html`. The original first version is not preserved separately.
+- Current prototype page: `outputs/watchShelly.html`. The original first version is not preserved separately.
 
 ### Tests performed
 

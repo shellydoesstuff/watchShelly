@@ -80,7 +80,7 @@ test('two adapter integration merges a shared title across independent catalogue
 });
 
 test('existing player page JavaScript parses as valid browser script', async () => {
-  const html = await readFile(new URL('../outputs/reelguide.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../outputs/watchShelly.html', import.meta.url), 'utf8');
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 1);
   assert.doesNotThrow(() => new Function(scripts[0][1]));

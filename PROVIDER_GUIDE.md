@@ -1,4 +1,4 @@
-# ReelGuide Provider Guide
+# watchShelly Provider Guide
 
 **Version:** v0.4.0
 
@@ -6,16 +6,16 @@
 
 ## 1. What is a provider?
 
-A provider is an outside service that ReelGuide can ask for information or a permitted way to watch something. ReelGuide connects to each service through a small adapter module. The rest of the app talks to the adapter in a shared format, so provider-specific HTTP requests and response fields stay in one place.
+A provider is an outside service that watchShelly can ask for information or a permitted way to watch something. watchShelly connects to each service through a small adapter module. The rest of the app talks to the adapter in a shared format, so provider-specific HTTP requests and response fields stay in one place.
 
 There are two different jobs:
 
 - A **metadata provider** returns information such as a title, release date, artwork, cast, or synopsis. TMDB currently does this job. A TMDB listing is not a video source.
-- A **playback provider** confirms that a specific title can be played and returns a source ReelGuide is allowed to use. There is no real playback provider connected yet. The two `demo-*` adapters are fictional test fixtures and return no video sources.
+- A **playback provider** confirms that a specific title can be played and returns a source watchShelly is allowed to use. There is no real playback provider connected yet. The two `demo-*` adapters are fictional test fixtures and return no video sources.
 
 One service could support both jobs, but the adapter must declare and implement each capability separately. Do not infer permission to play a video from its presence in a metadata catalogue or from a URL being public.
 
-## 2. How a title reaches ReelGuide
+## 2. How a title reaches watchShelly
 
 ```text
 Search box
@@ -41,7 +41,7 @@ Watch button or Not Available
 
 ### Search, matching, and merging
 
-The browser calls `GET /api/search`. `ProviderRegistry.search()` asks each enabled adapter whose `capabilities.search` is true. The registry runs those searches concurrently, converts the returned records to ReelGuide's common content shape with `normalizeContent()`, and ignores an adapter that fails so other sources can still answer.
+The browser calls `GET /api/search`. `ProviderRegistry.search()` asks each enabled adapter whose `capabilities.search` is true. The registry runs those searches concurrently, converts the returned records to watchShelly's common content shape with `normalizeContent()`, and ignores an adapter that fails so other sources can still answer.
 
 `mergeContent()` combines likely duplicate records. The current matcher compares normalized titles and declared alternative titles. It rejects different content kinds and release years more than one year apart. It does not yet match by an external ID or use an AI matching service. The search box has local typo-tolerant edit-distance matching; that is not an AI service.
 
@@ -53,7 +53,7 @@ The title page ignores TMDB as a playback source. For each other provider refere
 
 For native playback it also checks the browser's listed formats and DRM support. Provider URLs must use HTTPS and match that provider's approved domains. Embedded and external destinations receive the same approved-domain check. A failed request is shown as **Couldn't check availability**; a completed check with no usable source is shown as **Not Available**. Multiple resolved sources appear as separate Watch choices.
 
-ReelGuide currently has no working playback adapters. TMDB has no playback capability. Both demo adapters return empty source lists and unknown availability, so their titles correctly show **Not Available**. The player itself can accept a local file or a user-entered stream URL, but that does not make the catalogue item watchable through a provider.
+watchShelly currently has no working playback adapters. TMDB has no playback capability. Both demo adapters return empty source lists and unknown availability, so their titles correctly show **Not Available**. The player itself can accept a local file or a user-entered stream URL, but that does not make the catalogue item watchable through a provider.
 
 ## 3. Files and adapter contract
 
@@ -65,7 +65,7 @@ ReelGuide currently has no working playback adapters. TMDB has no playback capab
 | `server/core/playback-resolver.mjs` | Applies the playback and approved-domain rules. |
 | `server/providers/tmdb.mjs` | TMDB metadata adapter; credentials and network requests stay on the server. |
 | `server/providers/demo-catalogue.mjs`, `server/providers/demo-archive.mjs` | Fictional examples used for UI and integration tests. |
-| `outputs/reelguide.html` | Browser interface, title page, provider panel, and video player. |
+| `outputs/watchShelly.html` | Browser interface, title page, provider panel, and video player. |
 | `test/provider-system.test.mjs` | Automated adapter, resolver, TMDB mock, sorting, and frontend-script checks. |
 
 Every adapter needs:
@@ -90,7 +90,7 @@ Declare only capabilities the provider actually implements. The registry rejects
 
 ### Step 1: Check the service rules first
 
-Read the provider's official API and playback documentation. Confirm that ReelGuide may request the data, display its artwork and attribution, and use the offered playback method. Check licensing, attribution, allowed regions, sign-in or subscription rules, rate limits, and whether embedding or saving is permitted. Publicly reachable content is not automatically free to stream or download.
+Read the provider's official API and playback documentation. Confirm that watchShelly may request the data, display its artwork and attribution, and use the offered playback method. Check licensing, attribution, allowed regions, sign-in or subscription rules, rate limits, and whether embedding or saving is permitted. Publicly reachable content is not automatically free to stream or download.
 
 ### Step 2: Decide which job it does
 
@@ -134,7 +134,7 @@ Add a blank variable to `.env.example`, with a short comment, then set the real 
 EXAMPLE_API_TOKEN=
 ```
 
-The server reads simple `KEY=value` entries from `.env` using `server/core/env.mjs`. Existing process environment values take priority. Read credentials from `process.env` inside the adapter, never in `outputs/reelguide.html`, public API results, error messages, or Git commits. `.env` is ignored by Git; `.env.example` is the safe template.
+The server reads simple `KEY=value` entries from `.env` using `server/core/env.mjs`. Existing process environment values take priority. Read credentials from `process.env` inside the adapter, never in `outputs/watchShelly.html`, public API results, error messages, or Git commits. `.env` is ignored by Git; `.env.example` is the safe template.
 
 ### Step 5: Register the adapter
 
@@ -158,7 +158,7 @@ The provider panel is populated from `GET /api/providers` and displays each adap
 - **Test connection** using `POST /api/providers/:id/test`.
 - **Remove for this session** using `DELETE /api/providers/:id`.
 
-This state is held in server memory. Restarting ReelGuide re-registers the adapters and resets enablement/removal. Credentials are configured in `.env`; there is no settings form for editing secrets, no database-backed provider configuration, and no way to add a new adapter from the browser. Adding one currently requires a new server module and one registration in `server/index.mjs`. The browser code can remain unchanged when the new adapter follows the contract.
+This state is held in server memory. Restarting watchShelly re-registers the adapters and resets enablement/removal. Credentials are configured in `.env`; there is no settings form for editing secrets, no database-backed provider configuration, and no way to add a new adapter from the browser. Adding one currently requires a new server module and one registration in `server/index.mjs`. The browser code can remain unchanged when the new adapter follows the contract.
 
 ## 6. API reference
 
@@ -199,4 +199,4 @@ Before adding data or a playback source, check the terms for the exact title and
 
 ## 9. Run and verify locally
 
-Use Node.js 20 or newer. From the project folder, run `npm test` for the automated suite and `npm start` to run ReelGuide at `http://127.0.0.1:4173`. Copy `.env.example` to `.env` only if configuring TMDB. See `README.md` for setup notes and `CHANGELOG.md` for known limitations.
+Use Node.js 20 or newer. From the project folder, run `npm test` for the automated suite and `npm start` to run watchShelly at `http://127.0.0.1:4173`. Copy `.env.example` to `.env` only if configuring TMDB. See `README.md` for setup notes and `CHANGELOG.md` for known limitations.

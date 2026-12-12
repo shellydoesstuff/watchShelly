@@ -1,7 +1,7 @@
 import { demoTitles } from './demo-data.mjs';
 
 export const demoCatalogue = {
-  id: 'demo-catalogue', name: 'ReelGuide Demo Catalogue', logo: 'RG', description: 'Local fictional catalogue for testing discovery, seasons, recommendations, and provider normalization.',
+  id: 'demo-catalogue', name: 'watchShelly Demo Catalogue', logo: 'WS', description: 'Local fictional catalogue for testing discovery, seasons, recommendations, and provider normalization.',
   integrationStatus: 'demonstration', documentation: 'docs/providers.md', approvedDomains: [],
   capabilities: { search: true, metadata: true, seasonsEpisodes: true, playbackModes: [], formats: [], drm: [], subtitles: false, multipleAudio: false, authRequired: false, entitlementRequired: false, geoRestrictions: 'not-applicable-demo', sessionExpiration: null, rateLimit: 'local fixture; no network API' },
   async search(query = '') { const q = query.trim().toLowerCase(); return demoTitles.filter((item) => !q || `${item.title} ${item.genres.join(' ')}`.toLowerCase().includes(q)); },
